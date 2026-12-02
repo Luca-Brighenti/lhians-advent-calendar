@@ -30,16 +30,28 @@ body {
 	min-height: 100dvh;
 	font-family: var(--ui);
 	color: var(--ink);
-	background: var(--mat) url('/tex/mat.jpg') center top / 780px auto repeat;
+	background: var(--mat) url('/tex/mat.jpg') 0 0 / 520px 520px repeat;
 	-webkit-tap-highlight-color: transparent;
 }
+/* Desk-lamp lighting over the mat, fixed to the screen so the tiles never show seams. */
+body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 0;
+	background:
+		radial-gradient(120% 80% at 50% 18%, rgba(255, 244, 214, 0.10), rgba(255, 244, 214, 0) 60%),
+		radial-gradient(140% 120% at 50% 40%, rgba(0, 0, 0, 0) 55%, rgba(4, 18, 13, 0.45) 100%);
+}
+body > * { position: relative; z-index: 1; }
 
 a { color: inherit; text-underline-offset: 4px; }
 button, input, textarea { font: inherit; }
 :focus-visible { outline: 3px solid #f4c85c; outline-offset: 3px; border-radius: 6px; }
 img { display: block; max-width: 100%; }
 
-.shell { width: min(100%, 520px); margin-inline: auto; padding: max(12px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom)); min-height: 100dvh; display: flex; flex-direction: column; }
+.shell { width: min(100%, 560px); margin-inline: auto; padding: max(12px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom)); min-height: 100dvh; display: flex; flex-direction: column; }
 
 /* ---------- materials ---------- */
 

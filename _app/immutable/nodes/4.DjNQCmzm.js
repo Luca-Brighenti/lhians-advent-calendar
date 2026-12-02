@@ -1,0 +1,1 @@
+import{K as e,g as t,q as n}from"../chunks/DQOHatHI.js";import{t as r}from"../chunks/BrT2o-jT.js";import{t as i}from"../chunks/Ag3lwfqN.js";import"../chunks/CqvvJyp8.js";function a(a,o){n(o,!0),t(()=>r(`/?code=${encodeURIComponent(i.params.code??``)}`,{replaceState:!0})),e()}export{a as component};
