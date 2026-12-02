@@ -1079,7 +1079,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const lectures = [
       { id: 'download-lecture1', file: 'lecture1.pdf', name: 'Lecture 1' },
       { id: 'download-lecture2', file: 'lecture2.pdf', name: 'Lecture 2' },
-      { id: 'download-lecture3', file: 'lecture 3.pdf', name: 'Lecture 3' }
+      { id: 'download-lecture3', file: 'lecture3.pdf', name: 'Lecture 3' }
     ];
 
     lectures.forEach(lecture => {
