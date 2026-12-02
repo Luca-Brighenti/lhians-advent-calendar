@@ -14,7 +14,21 @@ export type Stage =
 	| { kind: 'photo'; prompt?: string; hint?: string }
 	| { kind: 'open'; prompt?: string; button?: string };
 
-export type Print = { path: string; caption?: string; rotate?: number; alt?: string };
+/** land: 4:3 print · tall: 3:4 portrait print · strip: photo-booth strip shown whole. */
+export type Shape = 'land' | 'tall' | 'strip';
+
+export type Print = {
+	path: string;
+	caption?: string;
+	alt?: string;
+	shape?: Shape;
+	/** CSS object-position, e.g. "50% 30%", to choose what the crop keeps. */
+	focus?: string;
+	/** Optional manual placement: grid columns ("1 / 8"), top offset in % of the page width, tilt in degrees. */
+	col?: string;
+	mt?: number;
+	rotate?: number;
+};
 
 export type PageContent = {
 	note?: string;

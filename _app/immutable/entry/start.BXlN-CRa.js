@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["../chunks/Ds0mGbAP.js","../chunks/GUYBvgAg.js","./payload.DSmR2FwN.js","../chunks/RVqJlTJ6.js","../chunks/BI6IMtEc.js"])))=>i.map(i=>d[i]);
+import{set_payload as e}from"./payload.DSmR2FwN.js";import{t}from"../chunks/DUTjbZNf.js";var n;function r(r){e(r),n??=t(()=>import(`../chunks/Ds0mGbAP.js`),__vite__mapDeps([0,1,2,3,4]),import.meta.url)}async function i(...e){return(await n).start(...e)}async function a(...e){return(await n).load_css(...e)}export{r as init,a as load_css,i as start};

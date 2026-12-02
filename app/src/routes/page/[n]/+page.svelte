@@ -5,6 +5,7 @@
 	import TopBar from '#lib/components/TopBar.svelte';
 	import Print from '#lib/components/Print.svelte';
 	import StageCard from '#lib/components/StageCard.svelte';
+	import { arrange, shapeOf } from '#lib/layout.ts';
 
 	const n = $derived(Number(route.params.n));
 	let pg = $state<Page | null>(null);
@@ -67,19 +68,7 @@
 		}
 	}
 
-	const layouts = [
-		[],
-		[{ w: '86%', r: -2.5, s: 'margin: 6px auto 0' }],
-		[
-			{ w: '74%', r: -3, s: 'margin: 6px 0 0 2%' },
-			{ w: '56%', r: 5, s: 'margin: -22% 0 0 auto' }
-		],
-		[
-			{ w: '80%', r: -2.5, s: 'margin: 6px 0 0 0' },
-			{ w: '48%', r: 5, s: 'margin: -6% 0 0 auto' },
-			{ w: '47%', r: -6, s: 'margin: -40% 0 0 0' }
-		]
-	];
+	const slots = $derived(arrange(photos));
 	const tapeSets = [['mint', 'pink'], ['', 'yellow'], ['yellow', '']];
 </script>
 
@@ -117,8 +106,17 @@
 				{#if photos.length}
 					<div class="prints">
 						{#each photos.slice(0, 3) as ph, i}
-							{@const L = layouts[Math.min(photos.length, 3)][i]}
-							<Print path={ph.path} caption={ph.caption ?? ''} alt={ph.alt ?? ''} rotate={ph.rotate ?? L.r} width={L.w} style={L.s} tapes={tapeSets[i]} />
+							{@const L = slots[i]}
+							<Print
+								path={ph.path}
+								caption={ph.caption ?? ''}
+								alt={ph.alt ?? ''}
+								shape={shapeOf(ph)}
+								focus={ph.focus ?? ''}
+								rotate={L.r}
+								style="grid-column: {L.col}; grid-row: {L.row}; margin-top: {L.mt}cqw; z-index: {L.z}"
+								tapes={tapeSets[i]}
+							/>
 						{/each}
 					</div>
 				{/if}
@@ -132,7 +130,7 @@
 				{#if complete && pg.reward}
 					<section class="reward" class:fresh={justFinished}>
 						{#if pg.notes?.photo_path}
-							<Print path={pg.notes.photo_path} caption={savedCaption} alt="Lhian's photo for this page" rotate={-2} width="70%" style="margin: 8px auto 0" tapes={['pink', '']} her />
+							<Print path={pg.notes.photo_path} caption={savedCaption} alt="Lhian's photo for this page" shape="auto" rotate={-2} width="70%" style="margin: 8px auto 0; max-width: 300px" tapes={['pink', '']} her />
 						{/if}
 
 						{#if pg.reward.note}<p class="hand note">{pg.reward.note}</p>{/if}
@@ -162,7 +160,7 @@
 	.title { margin: 0; font-size: clamp(50px, 15vw, 64px); line-height: 0.82; transform: rotate(-1.5deg); transform-origin: left bottom; }
 	.when { transform: rotate(4deg); }
 	.note { margin: 12px 0 0; font-size: 27px; line-height: 0.98; }
-	.prints { margin-top: 18px; display: flex; flex-direction: column; }
+	.prints { margin-top: 18px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; container-type: inline-size; padding: 4px 6px 0 0; }
 	.reward { margin-top: 18px; display: flex; flex-direction: column; gap: 6px; }
 	.reward.fresh { animation: settle 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
 	@keyframes settle { from { opacity: 0; transform: translateY(14px) rotate(-1deg); } to { opacity: 1; transform: none; } }
